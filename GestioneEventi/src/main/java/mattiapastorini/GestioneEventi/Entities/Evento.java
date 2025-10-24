@@ -29,6 +29,9 @@ public class Evento {
     @Column(nullable = false, name = "Posti Disponibili")
     private int postiDisponibili;
 
+    @ManyToOne
+    private Utente organizzatore;
+
     public Evento() {
     }
 

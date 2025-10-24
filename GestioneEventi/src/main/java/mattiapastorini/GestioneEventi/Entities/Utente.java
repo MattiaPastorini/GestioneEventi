@@ -20,6 +20,8 @@ public class Utente {
 
     @Column(nullable = false, name = "Username")
     private String username;
+    @Column(nullable = false, name = "Email")
+    private String email;
     @Column(nullable = false, name = "Password")
     private String password;
 
@@ -30,9 +32,10 @@ public class Utente {
     public Utente() {
     }
 
-    public Utente(Long id, String username, String password, TipoUtente tipoUtente) {
+    public Utente(Long id, String username, String email, String password, TipoUtente tipoUtente) {
         this.id = id;
         this.username = username;
+        this.email = email;
         this.password = password;
         this.tipoUtente = tipoUtente;
     }
