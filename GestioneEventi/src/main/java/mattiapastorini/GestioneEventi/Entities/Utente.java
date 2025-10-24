@@ -1,0 +1,39 @@
+package mattiapastorini.GestioneEventi.Entities;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+import mattiapastorini.GestioneEventi.Enum.TipoUtente;
+
+import java.util.UUID;
+
+@Entity
+@Table(name = "Utenti")
+@Getter
+@Setter
+@ToString
+public class Utente {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, name = "Username")
+    private String username;
+    @Column(nullable = false, name = "Password")
+    private String password;
+
+    @JoinColumn(name = "Tipo Utente")
+    @Enumerated(EnumType.STRING)
+    private TipoUtente tipoUtente;
+
+    public Utente() {
+    }
+
+    public Utente(Long id, String username, String password, TipoUtente tipoUtente) {
+        this.id = id;
+        this.username = username;
+        this.password = password;
+        this.tipoUtente = tipoUtente;
+    }
+}
