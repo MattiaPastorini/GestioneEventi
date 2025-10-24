@@ -30,11 +30,10 @@ public class TicketOneService {
             throw new BadRequestException("Posti esauriti per l'evento: " + evento.getTitolo());
         }
 
-        // Decrementa posti disponibili
+
         evento.setPostiDisponibili(evento.getPostiDisponibili() - 1);
         eventoRepository.save(evento);
 
-        // Crea ticket
         TicketOne ticket = new TicketOne();
         ticket.setUtente(utente);
         ticket.setEvento(evento);
@@ -56,7 +55,6 @@ public class TicketOneService {
             throw new UnauthorizedException("Non puoi annullare una prenotazione che non ti appartiene");
         }
 
-        // Ripristina posto disponibile
         Evento evento = ticket.getEvento();
         evento.setPostiDisponibili(evento.getPostiDisponibili() + 1);
         eventoRepository.save(evento);

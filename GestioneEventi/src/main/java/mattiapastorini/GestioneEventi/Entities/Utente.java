@@ -5,7 +5,11 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 import mattiapastorini.GestioneEventi.Enum.TipoUtente;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -39,4 +43,10 @@ public class Utente {
         this.password = password;
         this.tipoUtente = tipoUtente;
     }
+
+
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(new SimpleGrantedAuthority(this.tipoUtente.name()));
+    }
+
 }
